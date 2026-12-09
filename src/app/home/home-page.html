@@ -1,0 +1,43 @@
+<header class="page-header">
+  <p class="eyebrow">Angular Meetup · Demo app</p>
+  <h1>Angular WebMCP Support</h1>
+  <p>
+    The experimental <strong>WebMCP APIs</strong> let browser agents work <em>inside</em> your app:
+    the app exposes structured tools instead of making the agent reverse-engineer the UI. This app
+    is the playground for the WebMCP examples from
+    <a href="https://angular.dev/ai/webmcp">angular.dev/ai/webmcp</a>.
+  </p>
+</header>
+
+<ol class="examples">
+  @for (example of examples; track example.step) {
+    <li class="card example">
+      <p class="eyebrow">Example {{ example.step }}</p>
+      <h2>{{ example.title }}</h2>
+      <dl>
+        <dt>API</dt>
+        <dd>
+          <code>{{ example.api }}</code>
+        </dd>
+        <dt>Tools</dt>
+        <dd>
+          @for (tool of example.tools; track tool) {
+            <code class="badge">{{ tool }}</code>
+          }
+        </dd>
+        <dt>Code</dt>
+        <dd>
+          <code>{{ example.file }}</code>
+        </dd>
+        <dt>Try asking</dt>
+        <dd>“{{ example.prompt }}”</dd>
+      </dl>
+      <p class="actions">
+        <a class="button" [routerLink]="example.route">Open demo</a>
+        <a class="button button-secondary" [href]="example.docs">
+          Docs<span class="visually-hidden"> for {{ example.title }}</span>
+        </a>
+      </p>
+    </li>
+  }
+</ol>

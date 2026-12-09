@@ -1,0 +1,48 @@
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" routerLink="/">
+    <span aria-hidden="true">🅰️</span> Meetup Hub
+    <span class="brand-sub">· Angular WebMCP Support</span>
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      @for (item of navigation; track item.path) {
+        <li>
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: item.exact }"
+            >{{ item.label }}</a
+          >
+        </li>
+      }
+    </ul>
+  </nav>
+  <p class="status" aria-live="polite">
+    <span>👥 {{ attendees.count() }}</span>
+    <span>🍕 {{ pizza.count() }}</span>
+  </p>
+  <label class="user-switch">
+    Signed in as
+    <select #userSelect (change)="currentUser.switchTo(userSelect.value)">
+      @for (user of users; track user.id) {
+        <option [value]="user.id" [selected]="user.id === currentUser.user().id">
+          {{ user.name }}
+        </option>
+      }
+    </select>
+  </label>
+</header>
+
+<app-confirmation-dialog />
+
+<div class="layout">
+  <main id="main" tabindex="-1">
+    <router-outlet />
+  </main>
+  <aside class="card" aria-label="Agent inspector">
+    <app-agent-inspector />
+  </aside>
+</div>

@@ -1,0 +1,88 @@
+<header class="page-header">
+  <p class="eyebrow">Example 4 · Implicit tools in Signal Forms</p>
+  <h1>RSVP for the meetup</h1>
+  <p>
+    This Signal Form opts in via <code>experimentalWebMcpTool</code> and becomes the
+    <code>registerAttendee</code> tool. The JSON schema is inferred from the model, validation
+    errors and submission errors are reported back to the agent – try registering
+    <code>ada&#64;example.com</code> twice.
+  </p>
+</header>
+
+<form class="card rsvp" [formRoot]="rsvpForm">
+  <div class="field">
+    <label for="rsvp-first-name">First name</label>
+    <input id="rsvp-first-name" [formField]="rsvpForm.firstName" autocomplete="given-name" />
+    @if (rsvpForm.firstName().touched()) {
+      @for (error of rsvpForm.firstName().errors(); track error.kind) {
+        <p class="error">{{ error.message }}</p>
+      }
+    }
+  </div>
+
+  <div class="field">
+    <label for="rsvp-last-name">Last name</label>
+    <input id="rsvp-last-name" [formField]="rsvpForm.lastName" autocomplete="family-name" />
+    @if (rsvpForm.lastName().touched()) {
+      @for (error of rsvpForm.lastName().errors(); track error.kind) {
+        <p class="error">{{ error.message }}</p>
+      }
+    }
+  </div>
+
+  <div class="field">
+    <label for="rsvp-email">Email</label>
+    <input id="rsvp-email" type="email" [formField]="rsvpForm.email" autocomplete="email" />
+    @if (rsvpForm.email().touched()) {
+      @for (error of rsvpForm.email().errors(); track error.kind) {
+        <p class="error">{{ error.message }}</p>
+      }
+    }
+  </div>
+
+  <div class="field">
+    <label for="rsvp-experience">Years of Angular experience</label>
+    <input id="rsvp-experience" type="number" [formField]="rsvpForm.experienceYears" />
+    @for (error of rsvpForm.experienceYears().errors(); track error.kind) {
+      <p class="error">{{ error.message }}</p>
+    }
+  </div>
+
+  <fieldset class="field">
+    <legend>Favorite topics</legend>
+    @for (topic of rsvpForm.favoriteTopics; track $index; let i = $index) {
+      <div class="topic">
+        <label class="visually-hidden" [for]="'rsvp-topic-' + i">Topic {{ i + 1 }}</label>
+        <input [id]="'rsvp-topic-' + i" [formField]="topic" />
+        <button
+          type="button"
+          class="button button-secondary"
+          (click)="removeTopic(i)"
+          [disabled]="rsvpForm.favoriteTopics().value().length === 1"
+        >
+          Remove<span class="visually-hidden"> topic {{ i + 1 }}</span>
+        </button>
+      </div>
+      @for (error of topic().errors(); track error.kind) {
+        <p class="error">{{ error.message }}</p>
+      }
+    }
+    @for (error of rsvpForm.favoriteTopics().errors(); track error.kind) {
+      <p class="error">{{ error.message }}</p>
+    }
+    <button type="button" class="button button-secondary" (click)="addTopic()">Add topic</button>
+  </fieldset>
+
+  <div class="field checkbox">
+    <input id="rsvp-pizza" type="checkbox" [formField]="rsvpForm.wantsPizza" />
+    <label for="rsvp-pizza">I want pizza 🍕</label>
+  </div>
+
+  <button type="submit" class="button" [disabled]="rsvpForm().submitting()">Register</button>
+
+  <div aria-live="polite">
+    @if (lastRegistered(); as name) {
+      <p class="success">{{ name }} is registered. See you at the meetup!</p>
+    }
+  </div>
+</form>

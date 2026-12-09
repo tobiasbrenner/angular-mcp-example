@@ -1,0 +1,30 @@
+<header class="page-header">
+  <p class="eyebrow">Example 1 · App tools</p>
+  <h1>Talks</h1>
+  <p>
+    The app-wide <code>searchTalks</code> tool uses the same <code>TalkCatalog</code> service as
+    this search field. Try asking an agent: “Which beginner talks are there?”
+  </p>
+</header>
+
+<label class="search">
+  Search talks
+  <input #search type="search" [value]="query()" (input)="query.set(search.value)" />
+</label>
+
+<ul class="talks" aria-live="polite">
+  @for (talk of results(); track talk.id) {
+    <li class="card">
+      <h2>{{ talk.title }}</h2>
+      <p class="meta">{{ talk.speaker }} · {{ talk.level }} · {{ talk.durationMinutes }} min</p>
+      <p>{{ talk.abstract }}</p>
+      <ul class="tags" aria-label="Tags">
+        @for (tag of talk.tags; track tag) {
+          <li class="badge">{{ tag }}</li>
+        }
+      </ul>
+    </li>
+  } @empty {
+    <li>No talks match “{{ query() }}”.</li>
+  }
+</ul>

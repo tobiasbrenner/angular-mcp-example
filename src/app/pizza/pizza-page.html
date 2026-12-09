@@ -1,0 +1,45 @@
+<header class="page-header">
+  <p class="eyebrow">Example 3 · Tools within services</p>
+  <h1>Pizza tracker</h1>
+  <p>
+    <code>PizzaCounter</code> is a root service that declares <code>getPizzaCount</code> and
+    <code>orderPizza</code> with <code>declareExperimentalWebMcpTool()</code> in its constructor.
+    Humans and agents share the very same state.
+  </p>
+</header>
+
+<section class="card" aria-labelledby="order-heading">
+  <h2 id="order-heading">Order pizza</h2>
+  <form class="inline-form" [formRoot]="orderForm">
+    <label>
+      Count
+      <input type="number" [formField]="orderForm.count" />
+    </label>
+    <label>
+      Topping
+      <select [formField]="orderForm.topping">
+        @for (option of toppings; track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+    </label>
+    <button type="submit" class="button">Order</button>
+  </form>
+  @for (error of orderForm.count().errors(); track error.kind) {
+    <p class="error" role="alert">{{ error.message }}</p>
+  }
+</section>
+
+<section class="card" aria-labelledby="orders-heading">
+  <h2 id="orders-heading">Orders ({{ pizza.count() }} pizzas)</h2>
+  <ol class="orders" aria-live="polite">
+    @for (order of pizza.orders(); track $index) {
+      <li>
+        {{ order.count }} × {{ order.topping }}
+        <span class="badge" [class.badge-agent]="order.orderedBy === 'agent'">{{
+          order.orderedBy
+        }}</span>
+      </li>
+    }
+  </ol>
+</section>

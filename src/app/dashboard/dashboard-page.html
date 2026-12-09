@@ -1,0 +1,40 @@
+<header class="page-header">
+  <p class="eyebrow">Example 2 · Route tools</p>
+  <h1>Organizer dashboard</h1>
+  <p>
+    This route provides the <code>exportDashboardReports</code> tool. Watch the agent inspector: the
+    tool appears when you open this page and disappears when you navigate away
+    (<code>withAutoCleanupInjectors()</code>).
+  </p>
+</header>
+
+<ul class="stats" aria-label="Meetup statistics">
+  <li class="card stat">
+    <span class="stat-value">{{ reports.stats().attendees }}</span> attendees
+  </li>
+  <li class="card stat">
+    <span class="stat-value">{{ reports.stats().pizzas }}</span> pizzas
+  </li>
+  <li class="card stat">
+    <span class="stat-value">{{ reports.stats().slicesPerPizzaEater | number: '1.0-1' }}</span>
+    slices per pizza eater
+  </li>
+  <li class="card stat">
+    <span class="stat-value">{{ reports.stats().talks }}</span> talks
+  </li>
+</ul>
+
+<section class="card" aria-labelledby="export-heading">
+  <h2 id="export-heading">Export</h2>
+  <button type="button" class="button" (click)="reports.export('human')">Export as CSV</button>
+
+  <div aria-live="polite">
+    @if (reports.lastExport(); as lastExport) {
+      <p>
+        Last export by <strong>{{ lastExport.exportedBy }}</strong> at
+        <time [attr.datetime]="lastExport.exportedAt">{{ lastExport.exportedAt }}</time>
+      </p>
+      <pre class="code">{{ lastExport.csv }}</pre>
+    }
+  </div>
+</section>

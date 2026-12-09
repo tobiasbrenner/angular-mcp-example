@@ -1,0 +1,49 @@
+<header class="page-header">
+  <p class="eyebrow">Example 6 · Rate-limited tool</p>
+  <h1>Q&amp;A board</h1>
+  <p>
+    Agents can submit questions with <code>submitQuestion</code> – at most
+    {{ limit.maxCalls }} calls per {{ limit.windowMs / 1000 }} seconds per user
+    (<code>withRateLimit()</code>). Execute it a few times in the agent inspector to hit the limit.
+    Guests are not allowed to ask questions.
+  </p>
+</header>
+
+@if (currentUser.isSignedIn()) {
+  <form class="card rsvp" [formRoot]="questionForm">
+    <div class="field">
+      <label for="question-talk">Talk</label>
+      <select id="question-talk" [formField]="questionForm.talkId">
+        @for (talk of talks(); track talk.id) {
+          <option [value]="talk.id">{{ talk.title }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="question-text">Your question</label>
+      <textarea id="question-text" rows="3" [formField]="questionForm.text"></textarea>
+      @if (questionForm.text().touched()) {
+        @for (error of questionForm.text().errors(); track error.kind) {
+          <p class="error">{{ error.message }}</p>
+        }
+      }
+    </div>
+    <button type="submit" class="button">Ask as {{ currentUser.user().name }}</button>
+  </form>
+} @else {
+  <p class="card notice">🔒 Sign in to ask questions.</p>
+}
+
+<ol class="talks" aria-live="polite" aria-label="Questions">
+  @for (question of board.questions(); track question.id) {
+    <li class="card">
+      <p class="meta">
+        #{{ question.id }} · {{ titleOf(question.talkId) }} · {{ question.author }}
+        <span class="badge" [class.badge-agent]="question.via === 'agent'">{{ question.via }}</span>
+      </p>
+      <p>{{ question.text }}</p>
+    </li>
+  } @empty {
+    <li>No questions yet.</li>
+  }
+</ol>

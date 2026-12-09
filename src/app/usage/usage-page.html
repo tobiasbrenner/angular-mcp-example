@@ -1,0 +1,85 @@
+<header class="page-header">
+  <p class="eyebrow">Example 7 · Automatic usage tracking</p>
+  <h1>Tool usage</h1>
+  <p>
+    <code>provideWebMcpUsageTracking()</code> intercepts <code>registerTool()</code> and wraps every
+    tool – app, route, service and Signal Form tools alike. Each call is logged with user, duration
+    and outcome; sensitive arguments such as emails are redacted.
+  </p>
+</header>
+
+<section class="card" aria-labelledby="stats-heading">
+  <h2 id="stats-heading">Per tool</h2>
+  @if (tracker.stats().length) {
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Tool</th>
+          <th scope="col">Calls</th>
+          <th scope="col">Errors</th>
+          <th scope="col">Avg. duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (stat of tracker.stats(); track stat.tool) {
+          <tr>
+            <th scope="row">
+              <code>{{ stat.tool }}</code>
+            </th>
+            <td>{{ stat.calls }}</td>
+            <td>{{ stat.errors }}</td>
+            <td>{{ stat.avgDurationMs | number: '1.0-1' }} ms</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p>No tool calls yet. Execute a tool in the agent inspector.</p>
+  }
+</section>
+
+<section class="card" aria-labelledby="calls-heading">
+  <h2 id="calls-heading">Call log</h2>
+  @if (tracker.records().length) {
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Time</th>
+          <th scope="col">Tool</th>
+          <th scope="col">User</th>
+          <th scope="col">Outcome</th>
+          <th scope="col">Duration</th>
+          <th scope="col">Arguments</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (record of tracker.records(); track record.id) {
+          <tr>
+            <td>{{ record.id }}</td>
+            <td>
+              <time [attr.datetime]="record.startedAt">{{
+                record.startedAt | date: 'HH:mm:ss'
+              }}</time>
+            </td>
+            <td>
+              <code>{{ record.tool }}</code>
+            </td>
+            <td>{{ record.user }}</td>
+            <td>
+              <span class="badge" [class.badge-warn]="record.outcome !== 'success'">{{
+                record.outcome
+              }}</span>
+            </td>
+            <td>{{ record.durationMs }} ms</td>
+            <td>
+              <code>{{ record.args | json }}</code>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p>Nothing logged yet.</p>
+  }
+</section>

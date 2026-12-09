@@ -1,0 +1,84 @@
+<section class="inspector" aria-labelledby="inspector-heading">
+  <header class="inspector-header">
+    <h2 id="inspector-heading">Agent inspector</h2>
+    <span class="runtime runtime-{{ runtime }}" title="Where document.modelContext comes from">
+      WebMCP: {{ runtime }}
+    </span>
+  </header>
+
+  @if (!canInspect) {
+    <p class="hint">
+      This browser's WebMCP implementation does not expose
+      <code>getTools()</code>/<code>executeTool()</code>. Use the “Model Context Tool Inspector”
+      Chrome extension to inspect the tools instead.
+    </p>
+  } @else {
+    <h3 id="tools-heading">Registered tools ({{ tools().length }})</h3>
+    <ul class="tool-list" aria-labelledby="tools-heading">
+      @for (tool of tools(); track tool.name) {
+        <li>
+          <button
+            type="button"
+            class="tool"
+            [class.tool-selected]="tool.name === selectedName()"
+            [attr.aria-pressed]="tool.name === selectedName()"
+            (click)="select(tool.name)"
+          >
+            <span class="tool-name">{{ tool.name }}</span>
+            @if (tool.annotations?.readOnlyHint) {
+              <span class="badge">read-only</span>
+            }
+            @if (tool.annotations?.consequentialHint) {
+              <span class="badge badge-warn">consequential</span>
+            }
+          </button>
+        </li>
+      } @empty {
+        <li class="hint">No tools registered.</li>
+      }
+    </ul>
+
+    @if (selectedTool(); as tool) {
+      <div class="tool-detail">
+        <p class="description">{{ tool.description }}</p>
+        @if (tool.inputSchema) {
+          <details>
+            <summary>Input schema</summary>
+            <pre class="code">{{ tool.inputSchema | json }}</pre>
+          </details>
+        }
+
+        <label for="inspector-args">Arguments (JSON)</label>
+        <textarea
+          id="inspector-args"
+          rows="6"
+          spellcheck="false"
+          [value]="args()"
+          (input)="args.set(argsInput.value)"
+          #argsInput
+        ></textarea>
+        <button type="button" class="button" (click)="execute()" [disabled]="running()">
+          {{ running() ? 'Running…' : 'Execute ' + tool.name }}
+        </button>
+      </div>
+    } @else if (selectedName()) {
+      <p class="hint">{{ selectedName() }} is no longer registered.</p>
+    }
+
+    <div aria-live="polite">
+      @if (result(); as result) {
+        <h3>Result</h3>
+        <pre class="code" [class.code-error]="result.isError">{{ result.text }}</pre>
+      }
+    </div>
+
+    <h3 id="log-heading">Activity</h3>
+    <ol class="log" aria-labelledby="log-heading">
+      @for (entry of log(); track entry.id) {
+        <li class="log-{{ entry.kind }}">
+          <time>{{ entry.time }}</time> {{ entry.message }}
+        </li>
+      }
+    </ol>
+  }
+</section>

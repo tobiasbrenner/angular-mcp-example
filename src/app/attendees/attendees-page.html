@@ -1,0 +1,42 @@
+<header class="page-header">
+  <p class="eyebrow">Example 5 · Security & user context</p>
+  <h1>Attendees</h1>
+  <p>
+    You are signed in as <strong>{{ currentUser.user().name }}</strong> ({{ currentUser.role() }}).
+    Switch the user in the header and watch the agent inspector:
+    <code>listAttendeeContacts</code> and <code>removeAttendee</code> only exist while an organizer
+    is signed in, every call re-checks the role and removals need your approval.
+  </p>
+</header>
+
+@if (!currentUser.isOrganizer()) {
+  <p class="card notice">🔒 Contact data and organizer tools are only available to organizers.</p>
+}
+
+<ul class="attendees">
+  @for (attendee of registry.attendees(); track attendee.email) {
+    <li class="card">
+      <h2>{{ attendee.firstName }} {{ attendee.lastName }}</h2>
+      <p class="meta">
+        {{ currentUser.isOrganizer() ? attendee.email : maskEmail(attendee.email) }} ·
+        {{ attendee.experienceYears }} years · {{ attendee.wantsPizza ? '🍕' : 'no pizza' }}
+      </p>
+      <ul class="tags" aria-label="Favorite topics">
+        @for (topic of attendee.favoriteTopics; track $index) {
+          <li class="badge">{{ topic }}</li>
+        }
+      </ul>
+      @if (currentUser.isOrganizer()) {
+        <button
+          type="button"
+          class="button button-secondary"
+          (click)="registry.remove(attendee.email)"
+        >
+          Remove<span class="visually-hidden">
+            {{ attendee.firstName }} {{ attendee.lastName }}</span
+          >
+        </button>
+      }
+    </li>
+  }
+</ul>

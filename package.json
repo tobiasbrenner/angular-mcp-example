@@ -1,0 +1,67 @@
+{
+  "name": "angular-mcp-example",
+  "version": "1.0.0",
+  "description": "Demo app for Angular's experimental WebMCP support: app, route, service and Signal Forms tools, plus Zod input validation, user-context security, rate limiting and usage tracking.",
+  "keywords": [
+    "angular",
+    "webmcp",
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "agent-experience",
+    "signal-forms",
+    "signals",
+    "zod",
+    "typescript",
+    "demo"
+  ],
+  "homepage": "https://github.com/tobiasbrenner/angular-mcp-example#readme",
+  "bugs": {
+    "url": "https://github.com/tobiasbrenner/angular-mcp-example/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tobiasbrenner/angular-mcp-example.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Tobias Brenner",
+    "email": "Tobias.Brenner1981@gmail.com",
+    "url": "https://github.com/tobiasbrenner"
+  },
+  "private": true,
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
+  "packageManager": "npm@11.19.1",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.2",
+    "@angular/compiler": "^22.3.2",
+    "@angular/core": "^22.3.2",
+    "@angular/forms": "^22.3.2",
+    "@angular/platform-browser": "^22.3.2",
+    "@angular/router": "^22.3.2",
+    "@w3c/webmcp-polyfill": "~0.1.1",
+    "rxjs": "~7.8.2",
+    "tslib": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.2",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
